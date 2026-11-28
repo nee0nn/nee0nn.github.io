@@ -4,25 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hobbies — John Russell</title>
-    <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Hobbies and interests of John Russell." />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css" />
+  
   <script>
     const savedTheme = localStorage.getItem('theme');
     const isDark = savedTheme ? savedTheme === 'dark' : true;
     document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
   </script>
 </head>
-</head>
 <body>
   <div id="app">
-
-    <div class="progressive-blur" aria-hidden="true">
-      <div class="progressive-blur__layer"></div>
-      <div class="progressive-blur__layer"></div>
-      <div class="progressive-blur__layer"></div>
-      <div class="progressive-blur__layer"></div>
-      <div class="progressive-blur__layer"></div>
-      <div class="progressive-blur__layer"></div>
-    </div>
 
     <header class="site-header">
       <nav class="nav" aria-label="Main navigation">
@@ -37,10 +34,19 @@
 
           <div class="nav__actions">
             <button class="theme-toggle" @click="toggleTheme" :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'">
-              {{ isDark ? '☀️' : '🌙' }}
-            </button>
+  <!-- Sun Icon (visible when in dark mode) -->
+  <svg v-if="isDark" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+  </svg>
+  
+  <!-- Moon Icon (visible when in light mode) -->
+  <svg v-else xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+  </svg>
+</button>
 
-            <!-- This is the mobile nav button -->
+            <a href="index.html#contact" class="btn btn--pill nav__cta">Contact</a>
+
             <button class="nav__toggle" @click="menuOpen = !menuOpen" :aria-expanded="menuOpen" aria-controls="nav-menu" aria-label="Toggle navigation menu">
               <span class="nav__toggle-bar"></span>
               <span class="nav__toggle-bar"></span>
@@ -53,38 +59,76 @@
 
     <main>
       <section class="hero">
-        <h1 class="hero__title">My Hobbies</h1>
-        <p class="hero__subtitle">What I do when I'm not coding</p>
-        <p class="hero__text">Here are some of the things I enjoy doing in my free time.</p>
+        <h1 class="hero__title">My Hobbies.<br>Beyond the Code.</h1>
+        <p class="hero__subtitle">What I do when I'm not building software.</p>
       </section>
 
-      <section class="section">
-        <h2 class="section__title">Things I Love</h2>
-        
+      <section class="section" style="padding-top: 0;">
         <div class="projects__grid">
           
           <!-- Hobby Card 1 -->
           <article class="project-card">
-            <h3 class="project-card__title">Gaming</h3>
-            <p class="project-card__desc">
-              I enjoy playing strategy and simulation games. It helps me unwind and keeps my problem-solving skills sharp.
-            </p>
+            <div class="project-card__content">
+              <div class="project-card__tags">
+                <span>Gaming</span>
+              </div>
+              <h3 class="project-card__title">Strategy & Simulation</h3>
+              <p class="project-card__desc">
+                I enjoy playing strategy and simulation games. It helps me unwind and keeps my problem-solving skills sharp.
+              </p>
+            </div>
           </article>
 
           <!-- Hobby Card 2 -->
           <article class="project-card">
-            <h3 class="project-card__title">Reading Sci-Fi</h3>
-            <p class="project-card__desc">
-              Big fan of authors like Isaac Asimov and Frank Herbert. I love exploring futuristic concepts and world-building.
-            </p>
+            <div class="project-card__content">
+              <div class="project-card__tags">
+                <span>Reading</span>
+              </div>
+              <h3 class="project-card__title">Sci-Fi Novels</h3>
+              <p class="project-card__desc">
+                Big fan of authors like Isaac Asimov and Frank Herbert. I love exploring futuristic concepts and world-building.
+              </p>
+            </div>
           </article>
 
-          <!-- Hobby Card 3 -->
-          <article class="project-card">
-            <h3 class="project-card__title">Building PCs</h3>
-            <p class="project-card__desc">
-              I love researching parts, putting hardware together, and tweaking software to get the best performance possible.
-            </p>
+          <!-- Hobby Card 3 (Large Tile) -->
+          <article class="project-card project-card">
+            <div class="project-card__content">
+              <div class="project-card__tags">
+                <span>Hardware</span>
+              </div>
+              <h3 class="project-card__title">Building PCs</h3>
+              <p class="project-card__desc">
+                I love researching parts, putting hardware together, and tweaking software to get the best performance possible. There's something deeply satisfying about cable management and a quiet, powerful machine.
+              </p>
+            </div>
+          </article>
+
+          <!-- Hobby Card 4 (Large Tile) -->
+          <article class="project-card project-card">
+            <div class="project-card__content">
+              <div class="project-card__tags">
+                <span>Hardware</span>
+              </div>
+              <h3 class="project-card__title">Building PCs</h3>
+              <p class="project-card__desc">
+                I love researching parts, putting hardware together, and tweaking software to get the best performance possible. There's something deeply satisfying about cable management and a quiet, powerful machine.
+              </p>
+            </div>
+          </article>
+
+          <!-- Hobby Card 5 (Large Tile) -->
+          <article class="project-card project-card--large">
+            <div class="project-card__content">
+              <div class="project-card__tags">
+                <span>Hardware</span>
+              </div>
+              <h3 class="project-card__title">Building PCs</h3>
+              <p class="project-card__desc">
+                I love researching parts, putting hardware together, and tweaking software to get the best performance possible. There's something deeply satisfying about cable management and a quiet, powerful machine.
+              </p>
+            </div>
           </article>
 
         </div>

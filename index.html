@@ -5,7 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>John Russell — Portfolio</title>
   <meta name="description" content="Portfolio of John Russell — tech enthusiast, etc." />
-    <link rel="stylesheet" href="style.css" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css" />
   
   <script>
     const savedTheme = localStorage.getItem('theme');
@@ -13,19 +18,8 @@
     document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
   </script>
 </head>
-</head>
 <body>
   <div id="app">
-
-    
-    <div class="progressive-blur" aria-hidden="true">
-      <div class="progressive-blur__layer"></div>
-      <div class="progressive-blur__layer"></div>
-      <div class="progressive-blur__layer"></div>
-      <div class="progressive-blur__layer"></div>
-      <div class="progressive-blur__layer"></div>
-      <div class="progressive-blur__layer"></div>
-    </div>
 
     <header class="site-header">
       <nav class="nav" aria-label="Main navigation">
@@ -39,21 +33,22 @@
           </ul>
 
           <div class="nav__actions">
-            <button
-              class="theme-toggle"
-              @click="toggleTheme"
-              :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
-            >
-              {{ isDark ? '☀️' : '🌙' }}
-            </button>
+            <button class="theme-toggle" @click="toggleTheme" :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'">
+  <!-- Sun Icon (visible when in dark mode) -->
+  <svg v-if="isDark" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+  </svg>
+  
+  <!-- Moon Icon (visible when in light mode) -->
+  <svg v-else xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+  </svg>
+</button>
 
-            <button
-              class="nav__toggle"
-              @click="menuOpen = !menuOpen"
-              :aria-expanded="menuOpen"
-              aria-controls="nav-menu"
-              aria-label="Toggle navigation menu"
-            >
+            <!-- Pill CTA in nav -->
+            <a href="#contact" class="btn btn--pill nav__cta">Contact</a>
+
+            <button class="nav__toggle" @click="menuOpen = !menuOpen" :aria-expanded="menuOpen" aria-controls="nav-menu" aria-label="Toggle navigation menu">
               <span class="nav__toggle-bar"></span>
               <span class="nav__toggle-bar"></span>
               <span class="nav__toggle-bar"></span>
@@ -65,71 +60,73 @@
 
     <main>
       <section id="home" class="hero">
-        <h1 class="hero__title">Hi, I'm {{ profile.name }}</h1>
+        <h1 class="hero__title">Hi, I'm {{ profile.name }}.<br>Building for the future.</h1>
         <p class="hero__subtitle">{{ profile.role }}</p>
         <p class="hero__text">{{ profile.pitch }}</p>
+        
         <div class="hero__actions">
-          <a href="#projects" class="btn btn--primary">View Projects</a>
-          <a :href="profile.resumeUrl" class="btn btn--secondary" target="_blank" rel="noopener">
+          <a href="#projects" class="btn btn--pill btn--primary">View Projects</a>
+          <a :href="profile.resumeUrl" class="btn btn--pill btn--secondary" target="_blank" rel="noopener">
             Download Résumé
           </a>
         </div>
-      </section>
+
+        
 
       <section id="about" class="section about">
-        <h2 class="section__title">About Me</h2>
+        <h2 class="section__title">About Me.</h2>
         <p v-for="(paragraph, index) in aboutParagraphs" :key="index">
           {{ paragraph }}
         </p>
       </section>
 
       <section id="projects" class="section projects">
-        <h2 class="section__title">Projects</h2>
+        <h2 class="section__title">Featured Work.</h2>
+        <p class="section__subtitle">A selection of my recent projects.</p>
 
         <div class="projects__grid">
-          <article class="project-card" v-for="project in projects" :key="project.id">
-            <h3 class="project-card__title">{{ project.title }}</h3>
-            <p class="project-card__desc">{{ project.description }}</p>
-            <ul class="project-card__tags">
-              <li v-for="tag in project.tags" :key="tag">{{ tag }}</li>
-            </ul>
+          <!-- Added :class to make the first card a large Bento tile -->
+          <article class="project-card" v-for="(project, index) in projects" :key="project.id" :class="{ 'project-card--large': index === 0 }">
+            <div class="project-card__content">
+              <div class="project-card__tags">
+                <span v-for="tag in project.tags" :key="tag">{{ tag }}</span>
+              </div>
+              <h3 class="project-card__title">{{ project.title }}</h3>
+              <p class="project-card__desc">{{ project.description }}</p>
+            </div>
             <div class="project-card__links">
-              <a v-if="project.codeUrl" :href="project.codeUrl" target="_blank" rel="noopener">
-                Code
-              </a>
-              <a v-if="project.demoUrl" :href="project.demoUrl" target="_blank" rel="noopener">
-                Live Demo
-              </a>
+              <a v-if="project.codeUrl" :href="project.codeUrl" target="_blank" rel="noopener" class="btn btn--pill btn--secondary">Code</a>
+              <a v-if="project.demoUrl" :href="project.demoUrl" target="_blank" rel="noopener" class="btn btn--pill btn--primary">Live Demo</a>
             </div>
           </article>
         </div>
       </section>
 
       <section id="skills" class="section skills">
-        <h2 class="section__title">Skills</h2>
-
-        <div class="skills__group" v-for="group in skillGroups" :key="group.category">
-          <h3>{{ group.category }}</h3>
-          <ul class="skills__list">
-            <li v-for="skill in group.items" :key="skill">{{ skill }}</li>
-          </ul>
+        <h2 class="section__title">Technical Skills.</h2>
+        
+        <div class="skills__grid">
+          <div class="skills__group" v-for="group in skillGroups" :key="group.category">
+            <h3 class="skills__category">{{ group.category }}</h3>
+            <ul class="skills__list">
+              <li v-for="skill in group.items" :key="skill">{{ skill }}</li>
+            </ul>
+          </div>
         </div>
       </section>
 
       <section id="contact" class="section contact">
-        <h2 class="section__title">Contact</h2>
-        <p>Want to get in touch? Reach me at:</p>
-        <ul class="contact__links">
-          <li v-for="item in contactLinks" :key="item.label">
-            <a
-              :href="item.url"
-              :target="item.external ? '_blank' : null"
-              :rel="item.external ? 'noopener' : null"
-            >
-              {{ item.label }}
-            </a>
-          </li>
-        </ul>
+        <div class="contact__box">
+          <h2 class="section__title">Let's build something.</h2>
+          <p class="section__subtitle">Want to get in touch? Reach me at:</p>
+          <ul class="contact__links">
+            <li v-for="item in contactLinks" :key="item.label">
+              <a :href="item.url" :target="item.external ? '_blank' : null" :rel="item.external ? 'noopener' : null">
+                {{ item.label }}
+              </a>
+            </li>
+          </ul>
+        </div>
       </section>
     </main>
 
@@ -138,7 +135,6 @@
     </footer>
   </div>
 
-  <!-- Load Vue globally first, then load your script -->
   <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
   <script src="script.js"></script>
 </body>

@@ -7,14 +7,8 @@ createApp({
     // mobile menu
     const menuOpen = ref(false)
 
-    // dark / light mode
-    const isDark = ref(true) // Default to true
-    const savedTheme = localStorage.getItem('theme')
-    
-    // If savedTheme exists, use it. Otherwise, default to dark.
-    isDark.value = savedTheme ? savedTheme === 'dark' : true
-    
-    document.documentElement.setAttribute('data-theme', isDark.value ? 'dark' : 'light')
+    // dark / light mode (reads from what the <head> script just set)
+    const isDark = ref(document.documentElement.getAttribute('data-theme') === 'dark')
 
     function toggleTheme() {
       isDark.value = !isDark.value
