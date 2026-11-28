@@ -5,7 +5,7 @@ createApp({
     const currentYear = new Date().getFullYear()
     const menuOpen = ref(false)
     
-    // Dark / Light Mode (reads from what the <head> script just set)
+    // Dark / Light Mode
     const isDark = ref(document.documentElement.getAttribute('data-theme') === 'dark')
 
     function toggleTheme() {
@@ -14,20 +14,13 @@ createApp({
       localStorage.setItem('theme', isDark.value ? 'dark' : 'light')
     }
 
-    function toggleTheme() {
-      isDark.value = !isDark.value
-      document.documentElement.setAttribute('data-theme', isDark.value ? 'dark' : 'light')
-      localStorage.setItem('theme', isDark.value ? 'dark' : 'light')
-    }
-
-    // Nav Data
     const profile = ref({
       name: 'John Russell'
     })
 
+    // Point links back to index.html
     const navLinks = ref([
-      { label: 'Home', href: 'index.html#home' },
-      { label: 'About', href: 'index.html#about' },
+      { label: 'Home', href: 'index.html' },
       { label: 'Projects', href: 'index.html#projects' },
       { label: 'Skills', href: 'index.html#skills' },
       { label: 'Hobbies', href: 'hobbies.html' },
