@@ -23,7 +23,7 @@ createApp({
       name: 'John Russell',
       role: 'Technical Support· Software & IT Enthusiast · Developer & Problem Solver',
       pitch: 'I\'m a BSIT student who enjoys learning how code, operating systems, and PC hardware fit together. Outside of schoolwork, I spend my free time troubleshooting PCs, gaming, and messing around with stuff. I\'m always looking for ways to improve my skills and contribute to projects that make a difference.',
-      resumeUrl: 'resume.pdf'
+      
     })
 
     const navLinks = ref([
