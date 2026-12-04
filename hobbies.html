@@ -57,84 +57,60 @@
       </nav>
     </header>
 
-    <main>
-      <section class="hero">
+        <main>
+      <!-- HEADER -->
+      <section class="section" style="padding-bottom: 0;">
         <h1 class="hero__title">My Hobbies.<br>Beyond the Code.</h1>
-        <p class="hero__subtitle">What I do when I'm not building software.</p>
+        <p class="hero__subtitle" style="margin-bottom: 0;">What I do when I'm not building software.</p>
       </section>
 
-      <section class="section" style="padding-top: 0;">
+      <!-- CARDS GRID -->
+      <section class="section" style="padding-top: 40px;">
         <div class="projects__grid">
           
-          <!-- Hobby Card 1 -->
           <article class="project-card">
             <div class="project-card__content">
-              <div class="project-card__tags">
-                <span>Gaming</span>
-              </div>
-              <h3 class="project-card__title">Strategy & Simulation</h3>
-              <p class="project-card__desc">
-                I enjoy playing strategy and simulation games. It helps me unwind and keeps my problem-solving skills sharp.
-              </p>
+              <div class="project-card__tags"><span>HARDWARE</span></div>
+              <h3 class="project-card__title">PC Troubleshooting</h3>
+              <p class="project-card__desc">I enjoy fixing PCs, checking component, navigating BIOS/UEFI settings, and tracking down boot loops or drive issues when a system refuses to post or load properly. Figuring out whether a problem is hardware, firmware, or drive-related is half the fun.</p>
             </div>
           </article>
 
-          <!-- Hobby Card 2 -->
           <article class="project-card">
             <div class="project-card__content">
-              <div class="project-card__tags">
-                <span>Reading</span>
-              </div>
-              <h3 class="project-card__title">Sci-Fi Novels</h3>
-              <p class="project-card__desc">
-                Big fan of authors like Isaac Asimov and Frank Herbert. I love exploring futuristic concepts and world-building.
-              </p>
+              <div class="project-card__tags"><span>SYSTEMS</span></div>
+              <h3 class="project-card__title">OS Experimenting</h3>
+              <p class="project-card__desc">I like testing different operating systems and recovery environments to see how lightweight or flexible a setup can be—from creating bootable recovery USBs to switching operating systems on laptops and Chromebooks. It’s a hands-on way to understand how installations, partitions, and bootloaders actually behave.</p>
             </div>
           </article>
 
-          <!-- Hobby Card 3 (Large Tile) -->
-          <article class="project-card project-card">
+          <article class="project-card">
             <div class="project-card__content">
-              <div class="project-card__tags">
-                <span>Hardware</span>
-              </div>
+              <div class="project-card__tags"><span>HARDWARE</span></div>
               <h3 class="project-card__title">Building PCs</h3>
-              <p class="project-card__desc">
-                I love researching parts, putting hardware together, and tweaking software to get the best performance possible. There's something deeply satisfying about cable management and a quiet, powerful machine.
-              </p>
+              <p class="project-card__desc">I love researching parts, putting hardware together, and tweaking software to get the best performance possible. There's something deeply satisfying about cable management and a quiet, powerful machine.</p>
             </div>
           </article>
 
-          <!-- Hobby Card 4 (Large Tile) -->
-          <article class="project-card project-card">
+          <article class="project-card">
             <div class="project-card__content">
-              <div class="project-card__tags">
-                <span>Hardware</span>
-              </div>
-              <h3 class="project-card__title">Building PCs</h3>
-              <p class="project-card__desc">
-                I love researching parts, putting hardware together, and tweaking software to get the best performance possible. There's something deeply satisfying about cable management and a quiet, powerful machine.
-              </p>
+              <div class="project-card__tags"><span>CREATIVE</span></div>
+              <h3 class="project-card__title">Edits & Memes</h3>
+              <p class="project-card__desc">Whenever I want a creative break from technical work, I make photo edits, meme templates, and comedic making fun of my friends. Turning an inside joke or random idea into something visual is a fun way to be creative without overthinking.</p>
             </div>
           </article>
 
-          <!-- Hobby Card 5 (Large Tile) -->
-          <article class="project-card project-card--large">
+          <article class="project-card project-card--wide">
             <div class="project-card__content">
-              <div class="project-card__tags">
-                <span>Hardware</span>
-              </div>
-              <h3 class="project-card__title">Building PCs</h3>
-              <p class="project-card__desc">
-                I love researching parts, putting hardware together, and tweaking software to get the best performance possible. There's something deeply satisfying about cable management and a quiet, powerful machine.
-              </p>
+              <div class="project-card__tags"><span>OFF-SCREEN</span></div>
+              <h3 class="project-card__title">People & Downtime</h3>
+              <p class="project-card__desc">Outside of screens and schoolwork, my favorite way to recharge is spending quality time with my girlfriend, friends, and family. Whether it's just hanging out, catching up, or stepping away from the desk to reset, good company makes the downtime count.</p>
             </div>
           </article>
 
         </div>
       </section>
     </main>
-
     <footer class="site-footer">
       <p>© {{ currentYear }} {{ profile.name }}. Built with GitHub Pages.</p>
     </footer>
