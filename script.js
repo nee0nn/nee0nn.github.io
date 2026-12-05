@@ -65,7 +65,7 @@ createApp({
         description: 'Gambling game simulation inspired by Rainbet, developed using C# and Windows Forms.',
         tags: ['C#', 'Windows Forms'],
         image: '',
-        codeUrl: '',
+        codeUrl: 'https://github.com/nee0nn/Mines-inspired-by-Rainbet-in-C-Windows-Forms-',
         demoUrl: ''
       }
     ])
