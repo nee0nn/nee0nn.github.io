@@ -169,7 +169,6 @@ a {
 }
 
 .btn--secondary:hover {
-  /* Removed the old blue Apple background hover */
   opacity: 0.8;
 }
 
@@ -589,13 +588,19 @@ a {
   .skills__list li { font-size: 1.5rem; }
 
   .hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
     text-align: center;
-    padding: 80px 24px 60px;
+    padding: 100px 24px 60px !important;
     gap: 40px;
   }
   
   .hero__content { align-items: center; text-align: center; }
+
+  .about p {
+    font-size: 1rem;
+    line-height: 1.6;
+    word-break: break-word;
+  }
   
   .hero__actions {
     flex-direction: column;
@@ -603,7 +608,7 @@ a {
     max-width: 300px;
   }
 
-  .hero__profile-img { aspect-ratio: 1 / 1; max-width: 320px; }
+  .hero__profile-img { aspect-ratio: 1 / 1; max-width: 280px; }
 
   .contact__links { flex-direction: column; gap: 16px; }
 }
